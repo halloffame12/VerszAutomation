@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: versz-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: versz
+      POSTGRES_PASSWORD: versz
+      POSTGRES_DB: versz
+    ports:
+      - "5432:5432"
+    volumes:
+      - versz-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U versz -d versz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  versz-postgres:
